@@ -5,7 +5,7 @@
 ![versão](https://img.shields.io/badge/vers%C3%A3o-v2.2.0-4a5563)
 ![python](https://img.shields.io/badge/python-3.10+-4a5563)
 ![testes](https://img.shields.io/badge/testes%20E2E-20%2F20%20passing-0a8a0a)
-![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -362,4 +362,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor. Uso estritamente educacional.
+MIT — ver [LICENSE](LICENSE).
