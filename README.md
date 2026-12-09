@@ -1,44 +1,54 @@
-<h1 align="center">🛡️ CyberLab</h1>
-<p align="center">
-  <strong>Laboratório de Segurança Ofensiva, Defensiva e de Machine Learning</strong><br>
-  Do pentest clássico ao Adversarial ML e à detecção de fraude por IA generativa
-</p>
+# 🛡️ CyberLab — laboratório de segurança ofensiva, defensiva e de Machine Learning, do pentest clássico ao Adversarial ML e à detecção de fraude por IA generativa
 
-<p align="center">
-  <img src="https://img.shields.io/badge/version-2.2.0-blue" alt="version">
-  <img src="https://img.shields.io/badge/python-3.10+-green" alt="python">
-  <img src="https://img.shields.io/badge/tests-20%2F20%20passing-brightgreen" alt="tests">
-  <img src="https://img.shields.io/badge/license-Educational-orange" alt="license">
-</p>
+### Python 3.10 · NumPy · scikit-learn · pandas · SciPy · librosa · OpenCV · Pillow · Matplotlib/Plotly · Jupyter · Nmap · paramiko
 
----
+![versão](https://img.shields.io/badge/vers%C3%A3o-v2.2.0-4a5563)
+![python](https://img.shields.io/badge/python-3.10+-4a5563)
+![testes](https://img.shields.io/badge/testes%20E2E-20%2F20%20passing-0a8a0a)
+![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
-## 📌 Visão Geral
+## Status
 
-**CyberLab** é um laboratório educacional que cobre o ciclo completo de segurança — **ataque, defesa, análise e governança** — em **duas frentes**:
+🟡 **Em desenvolvimento — v2.2.0: frentes de Segurança Clássica (v1.0) e ML Security & IA Generativa (v2.x) implementadas, com suíte E2E de 20 testes passando; v2.3 (notebooks por módulo, Evidently/whylogs, fine-tuning de detectores) planejada.**
 
 | Frente | Conteúdo | Status |
 |--------|----------|--------|
 | 🔓 **Segurança Clássica** (v1.0) | Reconhecimento, brute force, malware simulado, hardening | ✅ |
 | 🤖 **ML Security & IA Generativa** (v2.x) | Adversarial ML, MLSecOps, deepfake/voice/text detection, governança | ✅ |
 
-Todo o código é **executável e testado de ponta a ponta** (`20/20` testes E2E passando). Os ataques e defesas de ML são implementados **do zero em NumPy/scikit-learn** — sem caixas-pretas — para deixar cada técnica transparente e auditável.
-
 > ⚠️ **Uso educacional.** Toda execução ocorre em ambiente isolado, com dados sintéticos ou VMs Host-Only. Nenhum sistema real é alvo.
 
 ---
 
-## 🎯 Por que este projeto existe
+## Descrição / Contexto
+
+**CyberLab** é um laboratório educacional que cobre o ciclo completo de segurança — **ataque, defesa, análise e governança** — em **duas frentes**: segurança clássica (pentest em laboratório) e segurança de Machine Learning / IA generativa.
+
+Todo o código é **executável e testado de ponta a ponta** (`20/20` testes E2E passando). Os ataques e defesas de ML são implementados **do zero em NumPy/scikit-learn** — sem caixas-pretas — para deixar cada técnica transparente e auditável.
+
+---
+
+## 🧭 Origem do Projeto — por que este projeto existe
 
 A superfície de ataque mudou. Hoje o alvo não é só a rede — é **o modelo de ML que decide crédito, fraude e malware**, e o **conteúdo sintético** (deepfake, voz clonada, phishing por LLM) que quebra a verificação tradicional. Casos como o **deepfake da Arup (US$ 25 milhões)** e o **vishing com voz clonada na LastPass** mostram que controles clássicos não seguram esse vetor.
 
-CyberLab v2 demonstra, na prática, **como esses ataques funcionam e como defender** — cobrindo as principais áreas técnicas de **ML Security** e **Prevenção a Fraude / Governança de Risco de IA**.
+O laboratório começou (v1.0, abril de 2026) como cibersegurança ofensiva/defensiva tradicional. A v2 demonstra, na prática, **como esses novos ataques funcionam e como defender** — cobrindo as principais áreas técnicas de **ML Security** e **Prevenção a Fraude / Governança de Risco de IA**.
 
 📖 A narrativa completa está em [`docs/06_storytelling_v2.md`](docs/06_storytelling_v2.md).
 
 ---
 
-## 🧩 Capacidades Técnicas
+## 🎯 Objetivo
+
+- Demonstrar, em ambiente isolado, o ciclo ataque → defesa → análise → governança da segurança clássica;
+- Implementar do zero, de forma auditável, as principais técnicas de ataque e defesa de modelos de ML;
+- Detectar mídia sintética (voz, imagem, vídeo, texto e phishing gerados por IA) com técnicas explicáveis;
+- Tornar executáveis frameworks de governança de risco de IA (NIST AI RMF, ISO/IEC 42001, EU AI Act);
+- Manter tudo verificável por uma suíte E2E determinística.
+
+---
+
+## 🔬 Linha de Pesquisa / Desenvolvimento — capacidades técnicas
 
 ### 🤖 ML Security (Adversarial ML)
 
@@ -80,17 +90,35 @@ Reconhecimento (Nmap) · Brute force (FTP/SMB/DVWA) · Ransomware & keylogger si
 
 ---
 
-## 📊 Dashboard
+## 🏗️ Arquitetura
 
-Painel visual consolidado gerado por [`scripts/generate_dashboard.py`](scripts/generate_dashboard.py):
+```text
+CyberLab
+├── Segurança Clássica (v1.0) — notebooks + scripts/python/{scanner, brute_force, logs_analyzer, malware/}
+│      reconhecimento → preparação → brute force → malware simulado → análise de logs → defesa → validação
+│
+└── ML Security & IA Generativa (v2.x) — scripts/python/
+       ├── ml_security/       ataques e defesas de modelos + MLSecOps
+       ├── synthetic_media/   voz, imagem, vídeo, texto, phishing e cadeia de custódia
+       └── governance/        NIST AI RMF · ISO/IEC 42001 · EU AI Act
+                ↓
+       scripts/test_e2e_ml_security.py (20 testes)  →  scripts/generate_dashboard.py  →  results/
+```
 
-![Dashboard](results/dashboard_ml_security.png)
-
-*Trade-off de privacidade DP-SGD · Robustez adversarial · Detecção de voz clonada · Model inversion · Maturidade de governança.*
+Cada módulo de `scripts/python/` roda **standalone** (demo própria) e gera resultados em `results/`.
 
 ---
 
-## 🗺️ Frameworks de Referência
+## ⚙️ Funcionamento
+
+1. o laboratório clássico é percorrido pelos notebooks `0_SETUP` → `10_validacao_final`, em VMs Host-Only;
+2. cada módulo de ML Security / mídia sintética / governança roda isoladamente sobre dados sintéticos e grava seus resultados em `results/`;
+3. a suíte `scripts/test_e2e_ml_security.py` exercita todos os módulos de forma determinística;
+4. `scripts/generate_dashboard.py` consolida os resultados em um painel PNG.
+
+---
+
+## 🧠 Verificação / Modelagem — frameworks de referência
 
 | Framework | Aplicação no projeto |
 |-----------|----------------------|
@@ -100,9 +128,133 @@ Painel visual consolidado gerado por [`scripts/generate_dashboard.py`](scripts/g
 | **ISO/IEC 42001** | Controles de AI Management System |
 | **EU AI Act** | Classificação de risco (proibido/alto/limitado/mínimo) — [`antifraud_controls.py`](scripts/python/governance/antifraud_controls.py) |
 
+| Camada | O que prova | Resultado |
+|---|---|---|
+| `scripts/test_e2e_ml_security.py` | todos os módulos de ML Security, mídia sintética e governança executam e produzem o comportamento esperado | 20/20 testes passando (v2.2.0, segundo o CHANGELOG) |
+
 ---
 
-## 🚀 Quickstart
+## 🧪 Desenvolvimento Experimental
+
+```text
+v1.0 laboratório clássico (abr/2026)
+   ↓
+v2.0 seção ML Security & mídia sintética
+   ↓
+v2.1 ML Security completo, testado e com dashboard (12/12 testes)
+   ↓
+v2.2 cobertura ampliada: 7 novos módulos (20/20 testes)
+```
+
+**Achados reais (não plantados), registrados no [CHANGELOG](CHANGELOG.md) da v2.1:**
+
+- o teste E2E importava de `scripts/` em vez de `scripts/python/` — os testes nunca rodavam; corrigido;
+- FGSM/PGD: `model.predict([X[i:i+1]])` gerava array 3D e impedia a avaliação de robustez; corrigido;
+- o detector de drift usava MAPE, que dividia por média ~0 em dados centrados (falso positivo); substituído por effect size padronizado;
+- `requirements.txt` listava `evidently-ai`, que não existe no PyPI com esse nome; removido junto com libs pesadas não usadas.
+
+---
+
+## 🛠️ Tecnologias
+
+**Linguagem:** Python 3.10
+
+**Ciência de dados / ML:** NumPy · pandas · SciPy · scikit-learn
+
+**Mídia sintética:** librosa · soundfile · OpenCV · Pillow
+
+**Visualização:** Matplotlib · seaborn · Plotly
+
+**Notebooks:** Jupyter · JupyterLab · ipykernel
+
+**Laboratório clássico:** python-nmap · paramiko · requests · cryptography (ransomware simulado) · pynput (keylogger simulado)
+
+**Utilitários e testes:** python-dotenv · PyYAML · tqdm · tabulate · pytest
+
+Os ataques adversariais (FGSM/PGD), DP-SGD, model extraction/inversion, membership inference e drift detection são implementados do zero; ART/Foolbox, Opacus/TensorFlow Privacy e Evidently/whylogs são citados só como referência de produção.
+
+---
+
+## 📊 Resultados reais (reproduzíveis)
+
+```
+DP-SGD Trade-off:        ε=8.99→acc=0.82  ...  ε=1.12→acc=0.82   (privacidade ↑, utilidade estável)
+Model Inversion:         cos_sim=0.99 vs média real da classe    (HIGH leakage detectado)
+Model Extraction:        97% de agreement com modelo-alvo         (clonagem bem-sucedida)
+Voice Cloning:           natural=0.00 · sintético=1.00            (discriminação perfeita)
+Image Forensics (ELA):   adulterada=0.70 · limpa=0.25             (splicing detectado)
+Governança NIST AI RMF:  maturidade 3.0/5 (Definido)
+```
+
+Valores obtidos sobre dados sintéticos do próprio laboratório; não representam desempenho contra ataques ou mídia do mundo real.
+
+---
+
+## 🖼️ Evidências — dashboard
+
+Painel visual consolidado gerado por [`scripts/generate_dashboard.py`](scripts/generate_dashboard.py):
+
+<p align="center">
+  <a href="results/dashboard_ml_security.png"><img src="results/dashboard_ml_security.png" width="760" alt="Dashboard"></a><br>
+  <sub>Trade-off de privacidade DP-SGD · Robustez adversarial · Detecção de voz clonada · Model inversion · Maturidade de governança.</sub>
+</p>
+
+---
+
+## 🚀 Aplicações
+
+- Material de estudo e demonstração de ML Security e prevenção a fraude por IA generativa;
+- Base didática para threat modeling de pipelines de ML (MITRE ATLAS, OWASP ML Top 10);
+- Exercícios de pentest e hardening em laboratório isolado.
+
+---
+
+## 🔭 Visão de Longo Prazo
+
+```text
+Laboratório clássico (v1.0)
+   ↓
+ML Security & IA generativa (v2.x)
+   ↓
+Notebooks por módulo · Evidently/whylogs · fine-tuning de detectores (v2.3)
+   ↓
+Laboratório interativo com VMs · integração cloud (v3.0)
+```
+
+---
+
+## 🗺️ Roadmap
+
+- **v1.0** ✅ Laboratório clássico — notebooks e 6 módulos Python
+- **v2.1** ✅ ML Security completo (FGSM/PGD, extraction, inversion, DP-SGD, MLSecOps), voz/imagem forense, governança, dashboard, testes E2E
+- **v2.2** ✅ Clean-label poisoning, transferability + gradient masking, watermarking + activation clustering, anti-spoofing (ASVspoof), deepfake de vídeo + C2PA, phishing (URL/LLM-as-judge), controles antifraude + EU AI Act — **20/20 testes**
+- **v2.3** ⏳ Planejada — Notebooks Jupyter por módulo · integração Evidently/whylogs · fine-tuning de detectores
+- **v3.0** ⏳ Planejada — Laboratório interativo com VMs · integração cloud
+
+---
+
+## 🕓 Histórico e Mudanças
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| 1.0.0 | 2026-04-09 | Laboratório clássico: cibersegurança ofensiva/defensiva tradicional |
+| 2.0.0 | 2026-09-16 | Nova seção ML Security & Adversarial ML e mídia sintética |
+| 2.1.0 | 2026-09-16 | ML Security completo, testado (12/12) e com dashboard |
+| 2.2.0 | 2026-09-16 | Cobertura técnica ampliada: 7 novos módulos, 20/20 testes E2E |
+
+Detalhes em [CHANGELOG.md](CHANGELOG.md) e [VERSION.md](VERSION.md).
+
+---
+
+## 🔮 Próximos Passos
+
+Concluídos na v2.2: ✅ clean-label poisoning · ✅ transferability + gradient masking · ✅ watermarking + activation clustering · ✅ anti-spoofing · ✅ deepfake de vídeo + C2PA · ✅ phishing por IA · ✅ controles antifraude + EU AI Act.
+
+Próximos técnicos (v2.3): notebooks Jupyter por módulo, integração Evidently/whylogs e fine-tuning de detectores. Depois (v3.0): laboratório interativo com VMs e integração cloud.
+
+---
+
+## ▶️ Como rodar localmente — quickstart
 
 ```bash
 # 1. Instalar dependências (testado em Python 3.10)
@@ -120,42 +272,30 @@ python scripts/python/synthetic_media/audio_detector.py
 python scripts/python/governance/ai_risk_assessment.py
 ```
 
-Cada módulo roda **standalone** e gera resultados em `results/`.
+Cada módulo roda **standalone** e gera resultados em `results/`. O laboratório clássico (notebooks) exige VMs em rede Host-Only; comece por `notebooks/0_SETUP.ipynb`.
 
 ---
 
-## 📈 Resultados Reais (reproduzíveis)
-
-```
-DP-SGD Trade-off:        ε=8.99→acc=0.82  ...  ε=1.12→acc=0.82   (privacidade ↑, utilidade estável)
-Model Inversion:         cos_sim=0.99 vs média real da classe    (HIGH leakage detectado)
-Model Extraction:        97% de agreement com modelo-alvo         (clonagem bem-sucedida)
-Voice Cloning:           natural=0.00 · sintético=1.00            (discriminação perfeita)
-Image Forensics (ELA):   adulterada=0.70 · limpa=0.25             (splicing detectado)
-Governança NIST AI RMF:  maturidade 3.0/5 (Definido)
-```
-
----
-
-## 📁 Estrutura
+## 📁 Estrutura do repositório
 
 ```
 CyberLab/
 ├── scripts/
 │   ├── python/
-│   │   ├── ml_security/          # 7 módulos: poisoning, FGSM/PGD, defense,
-│   │   │                         #   extraction, inversion, DP-SGD, MLSecOps
-│   │   ├── synthetic_media/      # voz (MFCC), imagem (ELA), texto (LLM), forense
-│   │   ├── governance/           # NIST AI RMF + ISO/IEC 42001
+│   │   ├── ml_security/          # 10 módulos: poisoning, clean-label, FGSM/PGD, transferability,
+│   │   │                         #   defense, watermarking, extraction, inversion, DP-SGD, MLSecOps
+│   │   ├── synthetic_media/      # voz (MFCC), anti-spoofing, vídeo, imagem (ELA), phishing, texto, forense
+│   │   ├── governance/           # NIST AI RMF + ISO/IEC 42001, controles antifraude + EU AI Act
 │   │   ├── scanner.py            # v1.0: Nmap
 │   │   ├── brute_force.py        # v1.0: Medusa
 │   │   ├── logs_analyzer.py      # v1.0: análise de logs
 │   │   └── malware/              # v1.0: ransomware + keylogger simulados
 │   ├── test_e2e_ml_security.py   # suite E2E (20 testes)
 │   └── generate_dashboard.py     # dashboard visual
-├── notebooks/                    # 10 notebooks do laboratório clássico
+├── notebooks/                    # laboratório clássico: 0_SETUP + 10 etapas
 ├── docs/                         # 7 documentos técnicos
-├── results/                      # saídas geradas (JSON, PNG)
+├── results/                      # saídas geradas (JSON, PNG); só o dashboard é versionado
+├── CHANGELOG.md · VERSION.md
 └── requirements.txt
 ```
 
@@ -172,19 +312,54 @@ CyberLab/
 | [`05_synthetic_media_detection.md`](docs/05_synthetic_media_detection.md) | Deepfake, voice cloning, texto |
 | [`06_storytelling_v2.md`](docs/06_storytelling_v2.md) | A motivação por trás da v2.0 |
 | [`07_owasp_ml_security_top10.md`](docs/07_owasp_ml_security_top10.md) | Matriz OWASP ML Top 10 |
+| [`CHANGELOG.md`](CHANGELOG.md) · [`VERSION.md`](VERSION.md) | Histórico de versões |
 
 ---
 
-## 🧭 Roadmap
+## ⚠️ Limitações
 
-- **v2.1** ✅ ML Security completo (FGSM/PGD, extraction, inversion, DP-SGD, MLSecOps), voz/imagem forense, governança, dashboard, testes E2E
-- **v2.2** ✅ Clean-label poisoning, transferability + gradient masking, watermarking + activation clustering, anti-spoofing (ASVspoof), deepfake de vídeo + C2PA, phishing (URL/LLM-as-judge), controles antifraude + EU AI Act — **20/20 testes**
-- **v2.3** ⏳ Notebooks Jupyter por módulo · integração Evidently/whylogs · fine-tuning de detectores
-- **v3.0** 🔮 Laboratório interativo com VMs · integração cloud
+- Todos os resultados de ML Security e mídia sintética usam dados sintéticos; não medem desempenho contra ataques reais;
+- As implementações são didáticas (do zero em NumPy/scikit-learn), não substitutos das bibliotecas de produção citadas;
+- O repositório não tem CI configurado: a contagem de 20/20 testes vem da execução local registrada no CHANGELOG;
+- O laboratório clássico depende de VMs Host-Only preparadas localmente;
+- Não há arquivo de licença no repositório.
 
 ---
 
-<p align="center">
-  <em>CyberLab — projeto de portfólio em cibersegurança & ML Security</em><br>
-  <strong>⚠️ Ambiente controlado. Fins estritamente educacionais.</strong>
-</p>
+## Status
+
+🟡 **Em desenvolvimento — v2.2.0 com as duas frentes implementadas e 20/20 testes E2E; v2.3 e v3.0 planejadas.**
+
+---
+
+## Contexto / Observações
+
+CyberLab — projeto de portfólio em cibersegurança & ML Security.
+**⚠️ Ambiente controlado. Fins estritamente educacionais.** Nenhum sistema real é alvo; os casos públicos citados (Arup, LastPass) servem só de motivação.
+
+---
+
+## 🔗 Projetos Relacionados
+
+| Projeto | Relação |
+|---|---|
+| [ThemisAI](https://github.com/Yuri-Fernando/ThemisAI) | plataforma de governança de IA com motor de Adversarial ML (`core/adversarial_ml/`) |
+| [OOP_Project (VisionGuard)](https://github.com/Yuri-Fernando/OOP_Project) | adversarial computer vision (FGSM/PGD/patch) |
+| [Self_Evolving_RL_PID-AGV](https://github.com/Yuri-Fernando/Self_Evolving_RL_PID-AGV) | robust / adversarial reinforcement learning |
+
+---
+
+## 🤖 Autor
+
+**Yuri Fernando Dubbern**
+
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor. Uso estritamente educacional.
