@@ -92,18 +92,30 @@ Reconhecimento (Nmap) · Brute force (FTP/SMB/DVWA) · Ransomware & keylogger si
 
 ## 🏗️ Arquitetura
 
-```text
-CyberLab
-├── Segurança Clássica (v1.0) — notebooks + scripts/python/{scanner, brute_force, logs_analyzer, malware/}
-│      reconhecimento → preparação → brute force → malware simulado → análise de logs → defesa → validação
-│
-└── ML Security & IA Generativa (v2.x) — scripts/python/
-       ├── ml_security/       ataques e defesas de modelos + MLSecOps
-       ├── synthetic_media/   voz, imagem, vídeo, texto, phishing e cadeia de custódia
-       └── governance/        NIST AI RMF · ISO/IEC 42001 · EU AI Act
-                ↓
-       scripts/test_e2e_ml_security.py (20 testes)  →  scripts/generate_dashboard.py  →  results/
+```mermaid
+flowchart TB
+    subgraph v1["Segurança Clássica (v1.0)"]
+        direction LR
+        r["Reconhecimento"] --> p["Preparação"] --> b["Brute force"] --> m["Malware simulado"]
+        m --> l["Análise de logs"] --> d["Defesa"] --> val["Validação"]
+    end
+    subgraph v2["ML Security & IA Generativa (v2.x)"]
+        mls["ml_security/"]
+        syn["synthetic_media/"]
+        gov["governance/"]
+    end
+    e2e["test_e2e_ml_security.py<br/>(20 testes)"] --> dash["generate_dashboard.py"] --> res["results/"]
+    mls --> e2e
+    syn --> e2e
+    gov --> e2e
 ```
+
+| Bloco | Detalhe |
+|---|---|
+| Segurança Clássica (v1.0) | notebooks + `scripts/python/{scanner, brute_force, logs_analyzer, malware/}` |
+| `ml_security/` | ataques e defesas de modelos + MLSecOps |
+| `synthetic_media/` | voz, imagem, vídeo, texto, phishing e cadeia de custódia |
+| `governance/` | NIST AI RMF · ISO/IEC 42001 · EU AI Act |
 
 Cada módulo de `scripts/python/` roda **standalone** (demo própria) e gera resultados em `results/`.
 
@@ -136,15 +148,17 @@ Cada módulo de `scripts/python/` roda **standalone** (demo própria) e gera res
 
 ## 🧪 Desenvolvimento Experimental
 
-```text
-v1.0 laboratório clássico (abr/2026)
-   ↓
-v2.0 seção ML Security & mídia sintética
-   ↓
-v2.1 ML Security completo, testado e com dashboard (12/12 testes)
-   ↓
-v2.2 cobertura ampliada: 7 novos módulos (20/20 testes)
+```mermaid
+flowchart LR
+    a["v1.0 (abr/2026)"] --> b["v2.0"] --> c["v2.1 (12/12 testes)"] --> d["v2.2 (20/20 testes)"]
 ```
+
+| Versão | O que entrou |
+|---|---|
+| v1.0 | laboratório clássico (abr/2026) |
+| v2.0 | seção ML Security & mídia sintética |
+| v2.1 | ML Security completo, testado e com dashboard (12/12 testes) |
+| v2.2 | cobertura ampliada: 7 novos módulos (20/20 testes) |
 
 **Achados reais (não plantados), registrados no [CHANGELOG](CHANGELOG.md) da v2.1:**
 
@@ -195,7 +209,7 @@ Valores obtidos sobre dados sintéticos do próprio laboratório; não represent
 Painel visual consolidado gerado por [`scripts/generate_dashboard.py`](scripts/generate_dashboard.py):
 
 <p align="center">
-  <a href="results/dashboard_ml_security.png"><img src="results/dashboard_ml_security.png" width="760" alt="Dashboard"></a><br>
+  <a href="results/dashboard_ml_security.png"><img src="results/dashboard_ml_security.png" width="100%" alt="Dashboard"></a><br>
   <sub>Trade-off de privacidade DP-SGD · Robustez adversarial · Detecção de voz clonada · Model inversion · Maturidade de governança.</sub>
 </p>
 
@@ -211,15 +225,16 @@ Painel visual consolidado gerado por [`scripts/generate_dashboard.py`](scripts/g
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-Laboratório clássico (v1.0)
-   ↓
-ML Security & IA generativa (v2.x)
-   ↓
-Notebooks por módulo · Evidently/whylogs · fine-tuning de detectores (v2.3)
-   ↓
-Laboratório interativo com VMs · integração cloud (v3.0)
+```mermaid
+flowchart TB
+    a["Laboratório clássico (v1.0)"] --> b["ML Security & IA generativa (v2.x)"]
+    b --> c["Notebooks, monitoramento e detectores (v2.3)"] --> d["Laboratório com VMs + cloud (v3.0)"]
 ```
+
+| Versão | Escopo |
+|---|---|
+| v2.3 | notebooks por módulo · Evidently/whylogs · fine-tuning de detectores |
+| v3.0 | laboratório interativo com VMs · integração cloud |
 
 ---
 
@@ -282,10 +297,11 @@ Cada módulo roda **standalone** e gera resultados em `results/`. O laboratório
 CyberLab/
 ├── scripts/
 │   ├── python/
-│   │   ├── ml_security/          # 10 módulos: poisoning, clean-label, FGSM/PGD, transferability,
-│   │   │                         #   defense, watermarking, extraction, inversion, DP-SGD, MLSecOps
-│   │   ├── synthetic_media/      # voz (MFCC), anti-spoofing, vídeo, imagem (ELA), phishing, texto, forense
-│   │   ├── governance/           # NIST AI RMF + ISO/IEC 42001, controles antifraude + EU AI Act
+│   │   ├── ml_security/          # 10 módulos: poisoning, clean-label, FGSM/PGD,
+│   │   │                         #   transferability, defense, watermarking, extraction,
+│   │   │                         #   inversion, DP-SGD, MLSecOps
+│   │   ├── synthetic_media/      # voz (MFCC), anti-spoofing, vídeo, ELA, phishing, forense
+│   │   ├── governance/           # NIST AI RMF, ISO/IEC 42001, antifraude, EU AI Act
 │   │   ├── scanner.py            # v1.0: Nmap
 │   │   ├── brute_force.py        # v1.0: Medusa
 │   │   ├── logs_analyzer.py      # v1.0: análise de logs
@@ -294,7 +310,7 @@ CyberLab/
 │   └── generate_dashboard.py     # dashboard visual
 ├── notebooks/                    # laboratório clássico: 0_SETUP + 10 etapas
 ├── docs/                         # 7 documentos técnicos
-├── results/                      # saídas geradas (JSON, PNG); só o dashboard é versionado
+├── results/                      # saídas (JSON, PNG); só o dashboard é versionado
 ├── CHANGELOG.md · VERSION.md
 └── requirements.txt
 ```
