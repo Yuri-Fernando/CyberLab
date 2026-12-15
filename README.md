@@ -297,10 +297,8 @@ Cada módulo roda **standalone** e gera resultados em `results/`. O laboratório
 CyberLab/
 ├── scripts/
 │   ├── python/
-│   │   ├── ml_security/          # 10 módulos: poisoning, clean-label, FGSM/PGD,
-│   │   │                         #   transferability, defense, watermarking, extraction,
-│   │   │                         #   inversion, DP-SGD, MLSecOps
-│   │   ├── synthetic_media/      # voz (MFCC), anti-spoofing, vídeo, ELA, phishing, forense
+│   │   ├── ml_security/          # 10 módulos: poisoning, FGSM/PGD, DP-SGD…
+│   │   ├── synthetic_media/      # voz, anti-spoofing, vídeo, ELA, forense
 │   │   ├── governance/           # NIST AI RMF, ISO/IEC 42001, antifraude, EU AI Act
 │   │   ├── scanner.py            # v1.0: Nmap
 │   │   ├── brute_force.py        # v1.0: Medusa
