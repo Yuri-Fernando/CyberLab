@@ -100,14 +100,17 @@ flowchart TB
         m --> l["Análise de logs"] --> d["Defesa"] --> val["Validação"]
     end
     subgraph v2["ML Security & IA Generativa (v2.x)"]
+        direction LR
         mls["ml_security/"]
         syn["synthetic_media/"]
         gov["governance/"]
     end
-    e2e["test_e2e_ml_security.py<br/>(20 testes)"] --> dash["generate_dashboard.py"] --> res["results/"]
-    mls --> e2e
-    syn --> e2e
-    gov --> e2e
+    subgraph out["Validação e saída"]
+        direction LR
+        e2e["test_e2e_ml_security.py<br/>(20 testes)"] --> dash["generate_dashboard.py"] --> res["results/"]
+    end
+    v1 ~~~ v2
+    v2 --> out
 ```
 
 | Bloco | Detalhe |
@@ -293,25 +296,24 @@ Cada módulo roda **standalone** e gera resultados em `results/`. O laboratório
 
 ## 📁 Estrutura do repositório
 
-```
+```text
 CyberLab/
 ├── scripts/
 │   ├── python/
-│   │   ├── ml_security/          # 10 módulos: poisoning, FGSM/PGD, DP-SGD…
-│   │   ├── synthetic_media/      # voz, anti-spoofing, vídeo, ELA, forense
-│   │   ├── governance/           # NIST AI RMF, ISO/IEC 42001, antifraude, EU AI Act
-│   │   ├── scanner.py            # v1.0: Nmap
-│   │   ├── brute_force.py        # v1.0: Medusa
-│   │   ├── logs_analyzer.py      # v1.0: análise de logs
-│   │   └── malware/              # v1.0: ransomware + keylogger simulados
-│   ├── test_e2e_ml_security.py   # suite E2E (20 testes)
-│   └── generate_dashboard.py     # dashboard visual
-├── notebooks/                    # laboratório clássico: 0_SETUP + 10 etapas
-├── docs/                         # 7 documentos técnicos
-├── results/                      # saídas (JSON, PNG); só o dashboard é versionado
-├── CHANGELOG.md · VERSION.md
-└── requirements.txt
+│   │   ├── ml_security/    # 10 módulos: poisoning, FGSM/PGD, DP-SGD…
+│   │   ├── synthetic_media/  # voz, anti-spoofing, vídeo, ELA, forense
+│   │   ├── governance/     # NIST AI RMF, ISO/IEC 42001, antifraude, EU AI Act
+│   │   ├── malware/        # v1.0: ransomware + keylogger simulados
+│   │   └── *.py            # v1.0: scanner (Nmap), brute_force (Medusa), logs_analyzer
+│   ├── test_e2e_ml_security.py  # suíte E2E (20 testes)
+│   └── generate_dashboard.py    # dashboard visual
+├── notebooks/              # laboratório clássico: 0_SETUP + 10 etapas
+├── docs/                   # 7 documentos técnicos
+├── results/                # saídas (JSON, PNG); só o dashboard é versionado
+└── requirements.txt · CHANGELOG.md · VERSION.md · .env.example · LICENSE
 ```
+
+Não versionado (ver [`.gitignore`](.gitignore)): `.env` e variantes locais, saídas em `results/` (exceto o dashboard), checkpoints de notebook, caches Python, builds e ambientes virtuais.
 
 ---
 
